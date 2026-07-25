@@ -11,6 +11,7 @@
     "pm2:restart": "yarn build && pm2 restart mingtai",
     "pm2:stop": "pm2 stop mingtai",
     "check": "tsc",
+    "email:preview": "tsx server/email-templates/preview.ts",
     "db:push": "drizzle-kit push"
   },
   "dependencies": {

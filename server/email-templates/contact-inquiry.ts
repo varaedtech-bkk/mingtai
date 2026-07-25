@@ -7,7 +7,7 @@ export type ContactInquiryData = {
   message: string;
 };
 
-const SERVICE_LABELS: Record<string, string> = {
+export const SERVICE_LABELS: Record<string, string> = {
   visa: "Visa Service",
   legal: "Legal & Regulation",
   banking: "Banking Service",
@@ -18,7 +18,18 @@ const SERVICE_LABELS: Record<string, string> = {
   digital: "Digital Media",
 };
 
-function escapeHtml(value: string): string {
+export const BRAND = {
+  blue: "#174B8C",
+  dark: "#0D1F33",
+  gold: "#F5B820",
+  page: "#f1f4f9",
+  border: "#e3e8ef",
+  label: "#6b7a90",
+  text: "#1f2937",
+  sans: "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif",
+};
+
+export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -27,11 +38,11 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function formatService(service: string): string {
+export function formatService(service: string): string {
   return SERVICE_LABELS[service] ?? service;
 }
 
-function formatSubmittedAt(): string {
+export function formatSubmittedAt(): string {
   return new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -40,49 +51,40 @@ function formatSubmittedAt(): string {
 }
 
 export function buildContactInquiryEmail(data: ContactInquiryData) {
-  const {
-    firstName,
-    lastName,
-    email,
-    phone,
-    service,
-    message,
-  } = data;
+  const { firstName, lastName, email, phone, service, message } = data;
 
   const fullName = `${firstName} ${lastName}`.trim();
   const serviceLabel = formatService(service);
   const submittedAt = formatSubmittedAt();
 
   const safe = {
-    fullName: escapeHtml(fullName),
-    firstName: escapeHtml(firstName),
-    lastName: escapeHtml(lastName),
+    fullName: escapeHtml(fullName || "Website visitor"),
+    firstName: escapeHtml(firstName || "them"),
     email: escapeHtml(email),
     phone: escapeHtml(phone),
     service: escapeHtml(serviceLabel),
     message: escapeHtml(message).replace(/\n/g, "<br />"),
   };
 
-  const subject = `New Inquiry: ${serviceLabel}`;
+  const subject = `${serviceLabel} inquiry — ${fullName || email}`;
 
   const text = [
-    "MINGTAI GROUP — New Website Inquiry",
-    "====================================",
-    "",
-    `Submitted: ${submittedAt} (ICT)`,
+    `New website inquiry — ${serviceLabel}`,
     "",
     `Name:    ${fullName}`,
     `Email:   ${email}`,
     `Phone:   ${phone}`,
     `Service: ${serviceLabel}`,
+    `Sent:    ${submittedAt} (ICT)`,
     "",
     "Message",
     "-------",
     message,
     "",
-    "------------------------------------",
-    "Reply directly to this email to contact the sender.",
+    "Reply directly to this email to respond to the sender.",
   ].join("\n");
+
+  const preheader = `${fullName} · ${phone} · ${email}`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -92,62 +94,63 @@ export function buildContactInquiryEmail(data: ContactInquiryData) {
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>${escapeHtml(subject)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#eef2f7;font-family:Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef2f7;padding:32px 16px;">
+<body style="margin:0;padding:0;background-color:${BRAND.page};font-family:${BRAND.sans};">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:${BRAND.page};">
+    ${escapeHtml(preheader)}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${BRAND.page};padding:28px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px rgba(13,31,51,0.08);">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid ${BRAND.border};border-radius:6px;overflow:hidden;">
 
-          <!-- Header -->
           <tr>
-            <td style="background-color:#174B8C;padding:28px 36px;border-bottom:3px solid #F5B820;">
-              <p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#F5B820;font-weight:700;">
-                Mingtai Group
-              </p>
-              <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.3;color:#ffffff;font-weight:700;">
-                New Website Inquiry
-              </h1>
-              <p style="margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#b8c9de;">
-                Submitted ${escapeHtml(submittedAt)} (ICT)
-              </p>
-            </td>
-          </tr>
-
-          <!-- Intro -->
-          <tr>
-            <td style="padding:28px 36px 8px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#334155;">
-              A new inquiry has been submitted through the Mingtai website contact form.
-            </td>
-          </tr>
-
-          <!-- Details -->
-          <tr>
-            <td style="padding:16px 36px 8px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e2e8f0;border-radius:4px;overflow:hidden;">
+            <td style="background-color:${BRAND.blue};padding:20px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td colspan="2" style="background-color:#f8fafc;padding:12px 18px;border-bottom:1px solid #e2e8f0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#64748b;font-weight:700;">
-                    Contact Details
+                  <td style="font-family:${BRAND.sans};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:${BRAND.gold};font-weight:700;">
+                    Mingtai Group
+                  </td>
+                  <td align="right" style="font-family:${BRAND.sans};font-size:11px;color:#a9c0dc;">
+                    ${escapeHtml(submittedAt)} ICT
                   </td>
                 </tr>
-                ${row("Full Name", safe.fullName)}
-                ${row("Email", `<a href="mailto:${safe.email}" style="color:#174B8C;text-decoration:none;">${safe.email}</a>`)}
-                ${row("Phone", `<a href="tel:${safe.phone}" style="color:#174B8C;text-decoration:none;">${safe.phone}</a>`)}
-                ${row("Service", `<span style="display:inline-block;background-color:#174B8C;color:#ffffff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">${safe.service}</span>`, true)}
+              </table>
+            </td>
+          </tr>
+          <tr><td style="height:3px;background-color:${BRAND.gold};line-height:3px;font-size:0;">&nbsp;</td></tr>
+
+          <tr>
+            <td style="padding:32px 32px 8px;">
+              <p style="margin:0 0 6px;font-family:${BRAND.sans};font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${BRAND.label};font-weight:700;">
+                New website inquiry
+              </p>
+              <h1 style="margin:0 0 14px;font-family:${BRAND.sans};font-size:24px;line-height:1.25;color:${BRAND.dark};font-weight:700;">
+                ${safe.fullName}
+              </h1>
+              <span style="display:inline-block;background-color:#eaf1fa;color:${BRAND.blue};font-family:${BRAND.sans};font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;">
+                ${safe.service}
+              </span>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:24px 32px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                ${row("Email", `<a href="mailto:${safe.email}" style="color:${BRAND.blue};text-decoration:none;font-weight:600;">${safe.email}</a>`)}
+                ${row("Phone", `<a href="tel:${safe.phone.replace(/[^\d+]/g, "")}" style="color:${BRAND.blue};text-decoration:none;font-weight:600;">${safe.phone}</a>`, true)}
               </table>
             </td>
           </tr>
 
-          <!-- Message -->
           <tr>
-            <td style="padding:16px 36px 28px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e2e8f0;border-radius:4px;overflow:hidden;">
+            <td style="padding:24px 32px 0;">
+              <p style="margin:0 0 8px;font-family:${BRAND.sans};font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${BRAND.label};font-weight:700;">
+                Message
+              </p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="background-color:#f8fafc;padding:12px 18px;border-bottom:1px solid #e2e8f0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#64748b;font-weight:700;">
-                    Message
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:18px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#1e293b;background-color:#ffffff;">
+                  <td style="padding:16px 18px;background-color:#f8fafc;border-left:3px solid ${BRAND.gold};border-radius:0 4px 4px 0;font-family:${BRAND.sans};font-size:15px;line-height:1.65;color:${BRAND.text};">
                     ${safe.message}
                   </td>
                 </tr>
@@ -155,26 +158,19 @@ export function buildContactInquiryEmail(data: ContactInquiryData) {
             </td>
           </tr>
 
-          <!-- CTA -->
           <tr>
-            <td style="padding:0 36px 32px;" align="center">
-              <a href="mailto:${safe.email}?subject=${encodeURIComponent(`Re: Your inquiry — ${serviceLabel}`)}"
-                 style="display:inline-block;background-color:#174B8C;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;text-decoration:none;padding:12px 28px;border-radius:4px;border-bottom:3px solid #F5B820;">
+            <td style="padding:28px 32px 32px;">
+              <a href="mailto:${safe.email}?subject=${encodeURIComponent(`Re: Your ${serviceLabel} inquiry — Mingtai Group`)}"
+                 style="display:inline-block;background-color:${BRAND.blue};color:#ffffff;font-family:${BRAND.sans};font-size:14px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:5px;">
                 Reply to ${safe.firstName}
               </a>
             </td>
           </tr>
 
-          <!-- Footer -->
           <tr>
-            <td style="background-color:#0D1F33;padding:20px 36px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#94a3b8;text-align:center;">
-              <p style="margin:0 0 4px;color:#F5B820;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:11px;">
-                Mingtai Group
-              </p>
-              <p style="margin:0;">
-                This notification was sent automatically from the website contact form.<br />
-                You can also reply directly to this email to reach the sender.
-              </p>
+            <td style="background-color:#f8fafc;border-top:1px solid ${BRAND.border};padding:16px 32px;font-family:${BRAND.sans};font-size:12px;line-height:1.6;color:${BRAND.label};">
+              Sent automatically from the Mingtai Group website contact form.
+              Replying to this email goes straight to the sender.
             </td>
           </tr>
 
@@ -189,13 +185,12 @@ export function buildContactInquiryEmail(data: ContactInquiryData) {
 }
 
 function row(label: string, value: string, isLast = false): string {
-  const border = isLast ? "" : "border-bottom:1px solid #e2e8f0;";
   return `
                 <tr>
-                  <td width="130" valign="top" style="padding:14px 18px;${border}font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#64748b;font-weight:600;background-color:#ffffff;white-space:nowrap;">
+                  <td width="80" valign="top" style="padding:0 0 ${isLast ? "0" : "12px"};font-family:${BRAND.sans};font-size:13px;color:${BRAND.label};">
                     ${label}
                   </td>
-                  <td valign="top" style="padding:14px 18px;${border}font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#0f172a;background-color:#ffffff;">
+                  <td valign="top" style="padding:0 0 ${isLast ? "0" : "12px"};font-family:${BRAND.sans};font-size:14px;color:${BRAND.dark};">
                     ${value}
                   </td>
                 </tr>`;
