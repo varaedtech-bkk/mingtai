@@ -5,6 +5,7 @@ import { body, validationResult } from 'express-validator';
 import nodemailer from 'nodemailer';
 import winston from "winston";
 import 'dotenv/config'; // or require('dotenv').config();
+import { buildContactInquiryEmail } from "./email-templates/contact-inquiry";
 
 // Initialize logger
 const logger = winston.createLogger({
@@ -89,8 +90,17 @@ app.post(
         "info@mingtai.org",
       ];
 
+      const { subject, text, html } = buildContactInquiryEmail({
+        firstName,
+        lastName,
+        email,
+        phone,
+        service,
+        message,
+      });
+
       // Gmail requires From to match the authenticated account
-      const mail = {
+      await transporter.sendMail({
         from: {
           name: "Mingtai Contact Form",
           address: smtpUser,
@@ -100,20 +110,10 @@ app.post(
           address: email,
         },
         to: officialEmails,
-        subject: `New Inquiry: ${service}`,
-        text: `
-New contact form inquiry
-
-First Name: ${firstName}
-Last Name: ${lastName}
-Email: ${email}
-Phone Number: ${phone}
-Service: ${service}
-Message: ${message}
-        `.trim(),
-      };
-
-      await transporter.sendMail(mail);
+        subject,
+        text,
+        html,
+      });
 
       res.json({ status: "success", message: "Email sent successfully!" });
     } catch (err) {
