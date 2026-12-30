@@ -1,156 +1,111 @@
 import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLanguage } from "./language-context";
-import { Button } from "@/components/ui/button";
-import { scrollToSection } from "@/lib/scroll";
+
+const languages = [
+  { code: "en", label: "EN", name: "English", lang: "en" },
+  { code: "th", label: "ไทย", name: "ภาษาไทย", lang: "th" },
+  { code: "zh", label: "中文", name: "简体中文", lang: "zh-CN" },
+] as const;
 
 export function Header() {
   const { language, setLanguage, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const go = (sectionId: string) => {
-    scrollToSection(sectionId);
-    setMobileMenuOpen(false);
-  };
-
-  const languages = [
-    { code: "en" as const, label: "EN" },
-    { code: "th" as const, label: "TH" },
-    { code: "zh" as const, label: "中" },
+  const links = [
+    { href: "#services", label: t("Services", "บริการ", "服务") },
+    { href: "#about", label: t("About", "เกี่ยวกับเรา", "关于我们") },
+    { href: "#contact", label: t("Contact", "ติดต่อ", "联系我们") },
   ];
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/15 bg-[hsla(213,70%,22%,0.82)] backdrop-blur-md shadow-[0_8px_30px_hsla(213,70%,20%,0.25)]">
-      <nav className="container mx-auto px-3 py-3 sm:px-4">
-        <div className="flex items-center justify-between gap-2 sm:gap-4">
+    <header className="landing-header">
+      <a href="#main" className="landing-skip">
+        {t("Skip to content", "ข้ามไปยังเนื้อหา", "跳转到主要内容")}
+      </a>
+      <div className="landing-container landing-nav">
+        <a
+          href="#top"
+          className="landing-brand"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <img src="/images/logo512.png" width="40" height="40" alt="" />
+          <span>Mingtai</span>
+        </a>
+
+        <nav
+          className="landing-desktop-links"
+          aria-label={t("Main navigation", "เมนูหลัก", "主导航")}
+        >
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="landing-nav-actions">
+          <div
+            className="landing-languages"
+            role="group"
+            aria-label={t("Language", "ภาษา", "语言")}
+          >
+            {languages.map((lang) => (
+              <button
+                type="button"
+                key={lang.code}
+                lang={lang.lang}
+                aria-label={lang.name}
+                aria-pressed={language === lang.code}
+                onClick={() => setLanguage(lang.code)}
+              >
+                {lang.label}
+              </button>
+            ))}
+          </div>
+          <a
+            href="#contact"
+            className="landing-button landing-button-primary landing-nav-cta"
+          >
+            {t("Consultation", "รับคำปรึกษา", "预约咨询")}{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex min-w-0 shrink-0 items-center gap-2 text-left sm:gap-3"
-            aria-label="Mingtai home"
+            className="landing-menu-toggle"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav"
+            aria-label={
+              mobileMenuOpen
+                ? t("Close menu", "ปิดเมนู", "关闭菜单")
+                : t("Open menu", "เปิดเมนู", "打开菜单")
+            }
           >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_0_0_2px_hsla(42,95%,52%,0.55)] sm:h-11 sm:w-11">
-              <img
-                src="/images/logo512.png"
-                alt=""
-                className="h-8 w-8 rounded-full object-cover sm:h-9 sm:w-9"
-              />
-            </span>
-            <span className="hidden font-display text-2xl tracking-tight text-white min-[390px]:inline">
-              Mingtai
-            </span>
+            {mobileMenuOpen ? (
+              <X size={22} aria-hidden="true" />
+            ) : (
+              <Menu size={22} aria-hidden="true" />
+            )}
           </button>
-
-          <div className="hidden md:flex items-center gap-8">
-            <button
-              type="button"
-              onClick={() => go("services")}
-              className="text-sm font-medium text-white/90 hover:text-mingtai-gold transition-colors"
-            >
-              {t("Services", "บริการ", "服务")}
-            </button>
-            <button
-              type="button"
-              onClick={() => go("about")}
-              className="text-sm font-medium text-white/90 hover:text-mingtai-gold transition-colors"
-            >
-              {t("About", "เกี่ยวกับเรา", "关于我们")}
-            </button>
-            <button
-              type="button"
-              onClick={() => go("contact")}
-              className="text-sm font-medium text-white/90 hover:text-mingtai-gold transition-colors"
-            >
-              {t("Contact", "ติดต่อ", "联系我们")}
-            </button>
-          </div>
-
-          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
-            <div
-              className="flex items-center gap-0.5 rounded-md border border-white/25 bg-white/10 p-0.5"
-              role="group"
-              aria-label={t("Language", "ภาษา", "语言")}
-            >
-              {languages.map((lang) => (
-                <button
-                  key={lang.code}
-                  type="button"
-                  onClick={() => setLanguage(lang.code)}
-                  className={`px-1.5 py-1 text-[11px] font-semibold rounded transition-colors sm:px-2.5 sm:text-xs ${
-                    language === lang.code
-                      ? "bg-mingtai-gold text-[hsl(213,58%,12%)]"
-                      : "text-white/80 hover:text-white"
-                  }`}
-                  aria-pressed={language === lang.code}
-                >
-                  {lang.label}
-                </button>
-              ))}
-            </div>
-
-            <Button
-              className="hidden md:inline-flex bg-mingtai-gold hover:bg-[hsl(42,100%,48%)] text-[hsl(213,58%,12%)] px-4 py-2 rounded-md font-semibold text-sm shadow-gold"
-              onClick={() => go("contact")}
-            >
-              {t("Consultation", "ปรึกษา", "咨询")}
-            </Button>
-
-            <button
-              type="button"
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center text-white"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav"
-              aria-label={
-                mobileMenuOpen
-                  ? t("Close menu", "ปิดเมนู", "关闭菜单")
-                  : t("Open menu", "เปิดเมนู", "打开菜单")
-              }
-            >
-              <i
-                className={`fas ${mobileMenuOpen ? "fa-times" : "fa-bars"} text-lg`}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
         </div>
-
-        {mobileMenuOpen && (
-          <div
-            id="mobile-nav"
-            className="md:hidden mt-3 border-t border-white/15 pt-4 pb-2"
-          >
-            <div className="flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={() => go("services")}
-                className="text-left text-white py-2 font-medium"
-              >
-                {t("Services", "บริการ", "服务")}
-              </button>
-              <button
-                type="button"
-                onClick={() => go("about")}
-                className="text-left text-white py-2 font-medium"
-              >
-                {t("About", "เกี่ยวกับเรา", "关于我们")}
-              </button>
-              <button
-                type="button"
-                onClick={() => go("contact")}
-                className="text-left text-white py-2 font-medium"
-              >
-                {t("Contact", "ติดต่อ", "联系我们")}
-              </button>
-              <Button
-                className="bg-mingtai-gold hover:bg-[hsl(42,100%,48%)] text-[hsl(213,58%,12%)] rounded-md font-semibold w-full shadow-gold"
-                onClick={() => go("contact")}
-              >
-                {t("Consultation", "ปรึกษา", "咨询")}
-              </Button>
-            </div>
-          </div>
-        )}
-      </nav>
+      </div>
+      {mobileMenuOpen && (
+        <nav
+          id="mobile-nav"
+          className="landing-mobile-links"
+          aria-label={t("Main navigation", "เมนูหลัก", "主导航")}
+        >
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

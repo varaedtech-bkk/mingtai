@@ -46,49 +46,34 @@ export function TestimonialsSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,hsl(208,70%,96%)_0%,hsl(42,80%,96%)_100%)] py-16 sm:py-20 md:py-28">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-[70%] -translate-x-1/2 rounded-full bg-[hsla(42,95%,55%,0.18)] blur-3xl" />
-      <div className="container relative z-10 mx-auto px-4">
-        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[hsl(42,85%,38%)]">
-            {t("Testimonials", "เสียงจากลูกค้า", "客户评价")}
-          </p>
-          <h2 className="font-display text-3xl text-mingtai-blue sm:text-4xl md:text-5xl">
-            {t("What our clients say", "ลูกค้าพูดถึงเรา", "客户评价")}
-          </h2>
-          <p className="mt-4 text-base text-[hsl(213,25%,38%)] sm:text-lg">
-            {t(
-              "Partners who trust Mingtai with their work in Thailand",
-              "พันธมิตรที่ไว้วางใจ Mingtai ในการดำเนินงานในประเทศไทย",
-              "信任 Mingtai 处理其在泰事务的合作伙伴",
-            )}
-          </p>
-        </div>
+    <section
+      className="landing-testimonials landing-section"
+      aria-labelledby="testimonials-title"
+    >
+      <div className="landing-container">
+        <h2 id="testimonials-title" className="landing-heading">
+          {t(
+            "What our clients and partners say",
+            "เสียงจากลูกค้าและพันธมิตร",
+            "客户与合作伙伴的评价",
+          )}
+        </h2>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-6">
+        <div className="landing-quote-grid">
           {testimonials.map((testimonial) => (
-            <blockquote
-              key={testimonial.name}
-              className="relative rounded-xl border border-[hsla(213,50%,40%,0.1)] bg-white/90 p-5 shadow-blue sm:p-7"
-            >
-              <span
-                className="font-display text-5xl leading-none text-mingtai-gold/80"
-                aria-hidden="true"
-              >
+            <blockquote key={testimonial.name} className="landing-quote">
+              <span className="landing-quote-mark" aria-hidden="true">
                 “
               </span>
-              <p className="mt-2 font-display text-xl md:text-[1.35rem] leading-snug text-mingtai-blue">
+              <p className="landing-quote-copy">
                 {t(
                   testimonial.testimonialEn,
                   testimonial.testimonialTh,
                   testimonial.testimonialZh,
                 )}
               </p>
-              <footer className="mt-6 flex items-center gap-3">
-                <div
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-mingtai-blue to-[hsl(210,85%,42%)] text-white font-semibold shadow-blue"
-                  aria-hidden="true"
-                >
+              <footer className="landing-quote-credit">
+                <div className="landing-quote-initial" aria-hidden="true">
                   {testimonial.initial}
                 </div>
                 <div>

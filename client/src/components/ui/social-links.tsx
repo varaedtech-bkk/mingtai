@@ -3,9 +3,13 @@ import { useLanguage } from "../../components/language-context";
 
 type SocialLinksProps = {
   compact?: boolean;
+  inverse?: boolean;
 };
 
-export default function SocialLinks({ compact = false }: SocialLinksProps) {
+export default function SocialLinks({
+  compact = false,
+  inverse = false,
+}: SocialLinksProps) {
   const { t } = useLanguage();
   const [openQr, setOpenQr] = useState<"wechat" | "telegram" | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -23,7 +27,9 @@ export default function SocialLinks({ compact = false }: SocialLinksProps) {
   return (
     <div ref={rootRef} className={compact ? "" : "pt-2"}>
       {!compact && (
-        <h3 className="font-semibold text-mingtai-blue mb-4">
+        <h3
+          className={`mb-3 font-semibold ${inverse ? "landing-contact-label" : "text-mingtai-blue"}`}
+        >
           {t("Follow us", "ติดตามเรา", "关注我们")}
         </h3>
       )}
@@ -78,7 +84,7 @@ export default function SocialLinks({ compact = false }: SocialLinksProps) {
                 alt="WeChat QR Code"
                 className="h-auto w-full"
               />
-              <p className="mt-2 text-center text-xs font-medium">
+              <p className="mt-2 text-center text-xs font-medium text-mingtai-dark">
                 {t("Scan to add", "สแกนเพื่อเพิ่ม", "扫码添加")}
               </p>
             </div>
@@ -97,16 +103,19 @@ export default function SocialLinks({ compact = false }: SocialLinksProps) {
               )
             }
           >
-            <i className="fab fa-telegram-plane text-white" aria-hidden="true" />
+            <i
+              className="fab fa-telegram-plane text-white"
+              aria-hidden="true"
+            />
           </button>
           {openQr === "telegram" && (
-            <div className="absolute z-20 bottom-12 left-1/2 w-44 -translate-x-1/2 rounded-md border border-gray-200 bg-white p-3 shadow-lg">
+            <div className="absolute z-20 bottom-12 right-0 w-44 rounded-md border border-gray-200 bg-white p-3 shadow-lg sm:left-1/2 sm:right-auto sm:-translate-x-1/2">
               <img
                 src="/images/social-links/telegram-mingtai.jpeg"
                 alt="Telegram QR Code"
                 className="h-auto w-full"
               />
-              <p className="mt-2 text-center text-xs font-medium">
+              <p className="mt-2 text-center text-xs font-medium text-mingtai-dark">
                 {t("Scan to join", "สแกนเพื่อเข้าร่วม", "扫码加入")}
               </p>
             </div>
@@ -115,7 +124,9 @@ export default function SocialLinks({ compact = false }: SocialLinksProps) {
       </div>
 
       {!compact && (
-        <p className="mt-4 text-sm text-[hsl(210,15%,45%)]">
+        <p
+          className={`mt-3 text-sm ${inverse ? "landing-contact-text" : "text-[hsl(210,15%,45%)]"}`}
+        >
           {t(
             "Tap WeChat or Telegram to show a QR code.",
             "แตะ WeChat หรือ Telegram เพื่อแสดง QR Code",

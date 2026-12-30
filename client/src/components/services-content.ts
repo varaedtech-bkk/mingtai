@@ -5,11 +5,11 @@ const t = (en: string, th: string, zh: string) => ({ en, th, zh });
 export const SERVICE_ORDER: ServiceKey[] = [
   "visa",
   "legal",
+  "business",
   "banking",
   "property",
-  "business",
-  "car",
   "paperwork",
+  "car",
   "digital",
 ];
 
@@ -29,12 +29,12 @@ export const servicesContent: ServicesContent = {
     visa: {
       key: "visa",
       icon: "fa-passport",
-      image: "/images/services/WechatIMG1.jpg",
+      image: "/images/landing/service-1.webp",
       title: t("Visa & work permits", "วีซ่าและใบอนุญาตทำงาน", "签证与工作许可"),
       shortDescription: t(
-        "Tourist, business, retirement, and work-permit pathways—prepared carefully so filings are complete the first time.",
+        "Support preparing applications for tourist, business and retirement visas, plus help with work permits.",
         "วีซ่าท่องเที่ยว ธุรกิจ เกษียณ และใบอนุญาตทำงาน—เตรียมเอกสารอย่างรอบคอบเพื่อให้ยื่นครบตั้งแต่ครั้งแรก",
-        "旅游、商务、退休与工作许可路径——仔细准备材料，尽量一次提交完整。",
+        "协助准备旅游、商务和退休签证申请，以及工作许可材料。",
       ),
       overview: t(
         "Thailand’s visa rules change often and small paperwork gaps can delay travel, stay extensions, or employment. Mingtai reviews your situation, maps the right category, prepares the document set, and guides you through Immigration and related agencies until the process is finished.",
@@ -99,7 +99,7 @@ export const servicesContent: ServicesContent = {
     legal: {
       key: "legal",
       icon: "fa-balance-scale",
-      image: "/images/services/WechatIMG2.jpg",
+      image: "/images/landing/service-2.webp",
       title: t("Legal & compliance", "กฎหมายและการปฏิบัติตามกฎ", "法律与合规"),
       shortDescription: t(
         "Contracts, company compliance, and regulatory guidance so decisions are clear before you sign or file.",
@@ -169,7 +169,7 @@ export const servicesContent: ServicesContent = {
     banking: {
       key: "banking",
       icon: "fa-university",
-      image: "/images/services/WechatIMG3.jpg",
+      image: "/images/landing/service-3.webp",
       title: t("Banking support", "บริการด้านการธนาคาร", "银行服务支持"),
       shortDescription: t(
         "Help opening accounts and navigating bank requirements that often trip up newcomers and foreign directors.",
@@ -239,7 +239,7 @@ export const servicesContent: ServicesContent = {
     property: {
       key: "property",
       icon: "fa-home",
-      image: "/images/services/WechatIMG4.jpg",
+      image: "/images/landing/service-4.webp",
       title: t("Property buy, sell & rent", "ซื้อ ขาย และเช่าอสังหาฯ", "房产买卖与租赁"),
       shortDescription: t(
         "Search, due diligence, and transaction support for homes and commercial space across Thailand.",
@@ -309,7 +309,7 @@ export const servicesContent: ServicesContent = {
     business: {
       key: "business",
       icon: "fa-briefcase",
-      image: "/images/services/WechatIMG5.jpg",
+      image: "/images/landing/service-5.webp",
       title: t("Business setup", "การตั้งธุรกิจ", "企业设立"),
       shortDescription: t(
         "Company formation, licensing, and early compliance so you can operate with a clean foundation.",
@@ -379,7 +379,7 @@ export const servicesContent: ServicesContent = {
     car: {
       key: "car",
       icon: "fa-car",
-      image: "/images/services/WechatIMG6.jpg",
+      image: "/images/landing/service-6.webp",
       title: t("Vehicle & driving", "รถยนต์และการขับขี่", "车辆与驾驶"),
       shortDescription: t(
         "Purchase support, registration, insurance, and driving-license help for residents and newcomers.",
@@ -449,7 +449,7 @@ export const servicesContent: ServicesContent = {
     paperwork: {
       key: "paperwork",
       icon: "fa-file-alt",
-      image: "/images/services/WechatIMG7.jpg",
+      image: "/images/landing/service-7.webp",
       title: t("Documents & certifications", "เอกสารและการรับรอง", "文件与认证"),
       shortDescription: t(
         "Translations, legalization, and government form support when accuracy and format matter.",
@@ -519,7 +519,7 @@ export const servicesContent: ServicesContent = {
     digital: {
       key: "digital",
       icon: "fa-laptop",
-      image: "/images/services/WechatIMG8.jpg",
+      image: "/images/landing/service-8.webp",
       title: t("Digital presence", "การปรากฏตัวดิจิทัล", "数字形象"),
       shortDescription: t(
         "Websites, content, and campaigns that help Thai and regional audiences find and trust your business.",
