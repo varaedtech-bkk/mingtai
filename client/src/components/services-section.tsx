@@ -112,6 +112,7 @@ export function ServicesSection({
       {selectedService && (
         <ServiceDetails
           serviceKey={selectedService}
+          icon={icons[selectedService]}
           onClose={() => setSelectedService(null)}
           onEnquire={() => onEnquire(selectedService)}
           returnFocus={trigger.current}

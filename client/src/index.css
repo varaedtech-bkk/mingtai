@@ -33,8 +33,18 @@
   --mingtai-sky: hsl(200, 70%, 94%);
   --mingtai-dark: hsl(213, 58%, 12%);
   --mingtai-surface: hsl(40, 40%, 97%);
-  --font-display: "Cormorant", "Noto Sans Thai", "Noto Sans SC", serif;
+  --font-display: "Newsreader", Georgia, serif;
   --font-body: "Source Sans 3", "Noto Sans Thai", "Noto Sans SC", sans-serif;
+}
+
+:root:lang(th) {
+  --font-body: "Noto Sans Thai", "Source Sans 3", sans-serif;
+  --font-display: var(--font-body);
+}
+
+:root:lang(zh-CN) {
+  --font-body: "Noto Sans SC", "Source Sans 3", sans-serif;
+  --font-display: var(--font-body);
 }
 
 .dark {
@@ -67,6 +77,7 @@
   body {
     @apply antialiased bg-background text-foreground;
     font-family: var(--font-body);
+    line-height: 1.55;
   }
 
   .font-display {
